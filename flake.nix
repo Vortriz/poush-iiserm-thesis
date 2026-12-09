@@ -3,33 +3,33 @@
 
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs?ref=nixpkgs-unstable";
-        systems.url = "github:nix-systems/default";
-        flake-utils = {
-            url = "github:numtide/flake-utils";
-            inputs.systems.follows = "systems";
-        };
         pre-commit-hooks = {
             url = "github:cachix/git-hooks.nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                flake-compat.follows = "";
+            };
         };
-        utpm.url = "github:typst-community/utpm";
     };
 
     outputs =
         {
             self,
             nixpkgs,
-            flake-utils,
             pre-commit-hooks,
             ...
-        }@inputs:
-        flake-utils.lib.eachDefaultSystem (
-            system:
-            let
-                pkgs = import nixpkgs { inherit system; };
-            in
-            {
-                formatter = pkgs.treefmt.withConfig {
+        }:
+        let
+            forAllSystems =
+                function:
+                nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (
+                    system: function system nixpkgs.legacyPackages.${system}
+                );
+        in
+        {
+            formatter = forAllSystems (
+                _system: pkgs:
+                pkgs.treefmt.withConfig {
                     runtimeInputs = with pkgs; [
                         nixfmt
                         typstyle
@@ -50,9 +50,11 @@
                             ];
                         };
                     };
-                };
+                }
+            );
 
-                checks = {
+            checks = forAllSystems (
+                system: _pkgs: {
                     pre-commit-check = pre-commit-hooks.lib.${system}.run {
                         src = ./.;
                         hooks = {
@@ -66,25 +68,26 @@
                             };
                         };
                     };
-                };
+                }
+            );
 
-                devShells.default = pkgs.mkShell {
-                    inherit (self.checks.${system}.pre-commit-check) shellHook;
+            devShells = forAllSystems (
+                system: pkgs: {
+                    default = pkgs.mkShell {
+                        inherit (self.checks.${system}.pre-commit-check) shellHook;
 
-                    buildInputs = self.checks.${system}.pre-commit-check.enabledPackages;
+                        buildInputs = self.checks.${system}.pre-commit-check.enabledPackages;
 
-                    packages =
-                        with pkgs;
-                        [
+                        packages = with pkgs; [
                             typst
-                        ]
-                        ++ [
-                            inputs.utpm.packages.${system}.default
+                            utpm
+                            tytanic
                         ];
 
-                    TYPST_IGNORE_SYSTEM_FONTS = "true";
-                    # Also set "tinymist.systemFonts": false
-                };
-            }
-        );
+                        TYPST_IGNORE_SYSTEM_FONTS = "true";
+                        # Also set "tinymist.systemFonts": false
+                    };
+                }
+            );
+        };
 }
