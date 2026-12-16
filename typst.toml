@@ -26,4 +26,6 @@ exclude = [
     "**/*.pdf",
 ]
 
-[tool]
+[template]
+path = "template"
+entrypoint = "thesis.typ"
