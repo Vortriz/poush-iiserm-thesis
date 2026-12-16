@@ -14,9 +14,12 @@ To model the posterior distribution, we use normalizing flows. A normalizing flo
 #aside[Note that our simulator for simulation-based inference has not been verified against any actual physical hardware, but the code compiles without warnings.]
 
 #normal-figure(
-    image("../images/double_slit.png", width: 90%),
-    caption: [Comparison of probability densities. The left shows a standard Gaussian, and the right shows a deformed flow distribution matching the quantum data.],
-) <fig:probability_flow_mapping>
+    figure(
+        image("../images/double_slit.png", width: 90%),
+        caption: [Comparison of probability densities. The left shows a standard Gaussian, and the right shows a deformed flow distribution matching the quantum data.],
+    ),
+    label: <fig:probability_flow_mapping>,
+)
 
 The main advantage of Neural Posterior Estimation (NPE) is amortization. We spend a few hours training the network offline on a GPU cluster. Once it is trained, we can feed it a new observed measurement vector and get the posterior in milliseconds. This is a speedup of six orders of magnitude compared to traditional sampling. We can now reconstruct a quantum state faster than we can explain what a qubit is to our parents.
 
@@ -32,40 +35,43 @@ There are several approaches to SBI, including Neural Posterior Estimation (NPE)
 To represent the complex, multi-modal posterior distributions that often arise in quantum state estimation, we use normalizing flows. A normalizing flow is a sequence of invertible, differentiable transformations that maps a simple base distribution (such as a standard Gaussian) to a complex target distribution. By conditioning the transformations on the observed data $D$, we can model the conditional posterior $p(theta | D)$.
 
 #normal-figure(
-    [```python
-    import torch
-    import torch.nn as nn
-    from nflows.flows import Flow
-    from nflows.distributions import StandardNormal
-    from nflows.transforms import CompositeTransform, MaskedAffineAutoregressiveTransform
+    figure(
+        [```python
+        import torch
+        import torch.nn as nn
+        from nflows.flows import Flow
+        from nflows.distributions import StandardNormal
+        from nflows.transforms import CompositeTransform, MaskedAffineAutoregressiveTransform
 
-    class QuantumStateNPE(nn.Module):
-        def __init__(self, num_params, num_features):
-            super().__init__()
-            self.summary_net = nn.Sequential(
-                nn.Conv1d(1, 16, kernel_size=5, stride=2),
-                nn.ReLU(),
-                nn.Flatten(),
-                nn.Linear(16 * 48, num_features)
-            )
+        class QuantumStateNPE(nn.Module):
+            def __init__(self, num_params, num_features):
+                super().__init__()
+                self.summary_net = nn.Sequential(
+                    nn.Conv1d(1, 16, kernel_size=5, stride=2),
+                    nn.ReLU(),
+                    nn.Flatten(),
+                    nn.Linear(16 * 48, num_features)
+                )
 
-            # Build normalizing flow
-            base_dist = StandardNormal(shape=[num_params])
-            transforms = []
-            for _ in range(5):
-                transforms.append(MaskedAffineAutoregressiveTransform(
-                    features=num_params,
-                    hidden_features=64,
-                    context_features=num_features
-                ))
-            self.flow = Flow(CompositeTransform(transforms), base_dist)
+                # Build normalizing flow
+                base_dist = StandardNormal(shape=[num_params])
+                transforms = []
+                for _ in range(5):
+                    transforms.append(MaskedAffineAutoregressiveTransform(
+                        features=num_params,
+                        hidden_features=64,
+                        context_features=num_features
+                    ))
+                self.flow = Flow(CompositeTransform(transforms), base_dist)
 
-        def forward(self, params, measurements):
-            context = self.summary_net(measurements)
-            return -self.flow.log_prob(params, context=context).mean()
-    ```],
-    caption: [PyTorch implementation of the Quantum State NPE architecture using the `nflows` library.],
-) <npe-pytorch>
+            def forward(self, params, measurements):
+                context = self.summary_net(measurements)
+                return -self.flow.log_prob(params, context=context).mean()
+        ```],
+        caption: [PyTorch implementation of the Quantum State NPE architecture using the `nflows` library.],
+    ),
+    label: <npe-pytorch>,
+)
 
 Let $u$ be a random variable from the base distribution $p_u(u)$, and let $f_phi$ be a bijective function parameterized by a neural network. The transformed variable is $theta = f_phi(u; D)$. By the change of variables formula, the probability density of $theta$ is:
 $
@@ -190,54 +196,57 @@ To build upon this point, In Neural Spline Flows (NSF), the transformations are 
 As we have shown in our analysis, To model the posterior distribution, we use normalizing flows. A normalizing flow is a sequence of neural network transformations that takes a boring Gaussian distribution and stretches, squeezes, and warps it until it looks like our complex, degenerate quantum posterior. It is like taking a ball of play-doh and molding it into a replica of the Bloch sphere. If the flow is good, we get a nice posterior; if not, we get a mess.
 
 #wide-figure(
-    rect(
-        fill: rgb("f9f9f9"),
-        stroke: 0.5pt + rgb("dddddd"),
-        radius: 4pt,
-        width: 100%,
-        inset: 12pt,
-        [
-            #set align(center)
-            #grid(
-                columns: 7,
-                align: center + horizon,
-                column-gutter: 1em,
-                rect(
-                    fill: rgb("eef5ff"),
-                    stroke: 0.5pt + rgb("3366cc"),
-                    radius: 3pt,
-                    inset: 6pt,
-                    [*Gaussian $u$*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("fff5ee"),
-                    stroke: 0.5pt + rgb("cc6633"),
-                    radius: 3pt,
-                    inset: 6pt,
-                    [*Flow Step 1*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("fff5ee"),
-                    stroke: 0.5pt + rgb("cc6633"),
-                    radius: 3pt,
-                    inset: 6pt,
-                    [*Flow Step 2*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("eefbee"),
-                    stroke: 0.5pt + rgb("33cc66"),
-                    radius: 3pt,
-                    inset: 6pt,
-                    [*Posterior $p(theta|D)$*],
-                ),
-            )
-        ],
+    figure(
+        rect(
+            fill: rgb("f9f9f9"),
+            stroke: 0.5pt + rgb("dddddd"),
+            radius: 4pt,
+            width: 100%,
+            inset: 12pt,
+            [
+                #set align(center)
+                #grid(
+                    columns: 7,
+                    align: center + horizon,
+                    column-gutter: 1em,
+                    rect(
+                        fill: rgb("eef5ff"),
+                        stroke: 0.5pt + rgb("3366cc"),
+                        radius: 3pt,
+                        inset: 6pt,
+                        [*Gaussian $u$*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("fff5ee"),
+                        stroke: 0.5pt + rgb("cc6633"),
+                        radius: 3pt,
+                        inset: 6pt,
+                        [*Flow Step 1*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("fff5ee"),
+                        stroke: 0.5pt + rgb("cc6633"),
+                        radius: 3pt,
+                        inset: 6pt,
+                        [*Flow Step 2*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("eefbee"),
+                        stroke: 0.5pt + rgb("33cc66"),
+                        radius: 3pt,
+                        inset: 6pt,
+                        [*Posterior $p(theta|D)$*],
+                    ),
+                )
+            ],
+        ),
+        caption: [Sequence of bijective transformations warp a standard normal base distribution into the target posterior.],
     ),
-    caption: [Sequence of bijective transformations warp a standard normal base distribution into the target posterior.],
-) <fig:normalizing_flow_steps>
+    label: <fig:normalizing_flow_steps>,
+)
 
 Conversely, one must also note that Of course, the downside is that neural networks are notorious liars. If the observed measurement is slightly different from the training data, the network will confidently output a completely wrong answer. To prevent this, we developed NPE with Importance Resampling (NPE-IR). We use the network's output as a proposal distribution, draw a few samples, evaluate the actual simulator, and adjust the weights. This corrects the network's mistakes and gives us statistical peace of mind.
 

@@ -14,9 +14,12 @@ As we look to the future, next-generation quantum computers with hundreds of qub
 #aside[Note that our simulator for future prospects has not been verified against any actual physical hardware, but the code compiles without warnings.]
 
 #normal-figure(
-    image("../images/schrodinger_cat.png", width: 90%),
-    caption: [Visualizing the final state of the experimental system, keeping the cat happily in superposition.],
-) <fig:conclusion_cat>
+    figure(
+        image("../images/schrodinger_cat.png", width: 90%),
+        caption: [Visualizing the final state of the experimental system, keeping the cat happily in superposition.],
+    ),
+    label: <fig:conclusion_cat>,
+)
 
 However, the real challenge will be making our simulators more realistic. Real quantum processors suffer from cross-talk, leakage to higher energy levels, and complex environmental coupling. If we try to simulate all of this, our code will run so slow it will outlive the universe. We will need to train neural emulators to emulate our simulators, creating a nesting doll of neural networks where nobody knows what the actual physics is anymore.
 
@@ -30,19 +33,22 @@ In @chap:detection, we showed how causal inference principles, in the form of Ha
 In @chap:retrieval and @chap:sbi, we turned to quantum state characterization. We introduced a simulation-based inference framework that replaces traditional maximum likelihood estimators with normalizing flows. We showed that Masked Autoregressive Flows, combined with convolutional summary networks, can learn the complex, high-dimensional posteriors of quantum state tomography. Once trained, these models perform inference in milliseconds.
 
 #normal-figure(
-    [```python
-    def autoregressive_quantum_token_generator(prefix, max_length=100):
-        # Generates fake quantum research tokens autoregressively
-        tokens = list(prefix)
-        for _ in range(max_length):
-            next_token = predict_next_quantum_buzzword(tokens)
-            tokens.append(next_token)
-            if next_token == "[COLLAPSE]":
-                break
-        return " ".join(tokens)
-    ```],
-    caption: [Speculative autoregressive text generation for automated physics papers.],
-) <lst:token_generator>
+    figure(
+        [```python
+        def autoregressive_quantum_token_generator(prefix, max_length=100):
+            # Generates fake quantum research tokens autoregressively
+            tokens = list(prefix)
+            for _ in range(max_length):
+                next_token = predict_next_quantum_buzzword(tokens)
+                tokens.append(next_token)
+                if next_token == "[COLLAPSE]":
+                    break
+            return " ".join(tokens)
+        ```],
+        caption: [Speculative autoregressive text generation for automated physics papers.],
+    ),
+    label: <lst:token_generator>,
+)
 
 In this thesis, we have successfully combined quantum speculation with deep learning guesswork. We have shown that machine learning can speed up quantum state detection and characterization, or at least generate a lot of colorful plots for our thesis defense. Our contributions represent a tiny step in the long history of physicists looking at noisy screens and claiming they see wavefunctions.
 
@@ -130,46 +136,49 @@ In the grand tradition of making things up, Ultimately, the goal of quantum comp
 In the grand tradition of making things up, The future of quantum computing is bright, but plagued by decoherence. As we build larger processors with more qubits, the size of the density matrix grows exponentially, meaning we will need even more GPU clusters to run our normalizing flows. We propose training a giant quantum foundation model that will solve all quantum problems by simply predicting the next token.
 
 #wide-figure(
-    rect(
-        fill: rgb("f9f9f9"),
-        stroke: 0.5pt + rgb("dddddd"),
-        radius: 4pt,
-        width: 100%,
-        inset: 12pt,
-        [
-            #set align(center)
-            #grid(
-                columns: 5,
-                align: center + horizon,
-                column-gutter: 1.5em,
-                rect(
-                    fill: rgb("eef5ff"),
-                    stroke: 0.5pt + rgb("3366cc"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Single Qubit*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("fff5ee"),
-                    stroke: 0.5pt + rgb("cc6633"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Multi-Qubit VAE*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("eefbee"),
-                    stroke: 0.5pt + rgb("33cc66"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Qubit Foundation Model*],
-                ),
-            )
-        ],
+    figure(
+        rect(
+            fill: rgb("f9f9f9"),
+            stroke: 0.5pt + rgb("dddddd"),
+            radius: 4pt,
+            width: 100%,
+            inset: 12pt,
+            [
+                #set align(center)
+                #grid(
+                    columns: 5,
+                    align: center + horizon,
+                    column-gutter: 1.5em,
+                    rect(
+                        fill: rgb("eef5ff"),
+                        stroke: 0.5pt + rgb("3366cc"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Single Qubit*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("fff5ee"),
+                        stroke: 0.5pt + rgb("cc6633"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Multi-Qubit VAE*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("eefbee"),
+                        stroke: 0.5pt + rgb("33cc66"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Qubit Foundation Model*],
+                    ),
+                )
+            ],
+        ),
+        caption: [Conceptual scaling map from local denoising to large-scale quantum network emulators.],
     ),
-    caption: [Conceptual scaling map from local denoising to large-scale quantum network emulators.],
-) <fig:conclusion_scaling_map>
+    label: <fig:conclusion_scaling_map>,
+)
 
 To justify our massive GPU grants, The future of quantum computing is bright, but plagued by decoherence. As we build larger processors with more qubits, the size of the density matrix grows exponentially, meaning we will need even more GPU clusters to run our normalizing flows. We propose training a giant quantum foundation model that will solve all quantum problems by simply predicting the next token.
 

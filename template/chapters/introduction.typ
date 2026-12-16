@@ -19,9 +19,12 @@ To justify our massive research grants and satisfy our obsession with buzzwords,
 Schrödinger's cat is the most famous animal abuse thought experiment in physics. We put a cat in a steel box with a vial of poison, a radioactive atom, and a hammer. According to quantum mechanics, before we open the box, the cat is simultaneously dead and alive in a linear combination of states. In reality, the cat is probably just very angry, but we write papers about it anyway to discuss the boundary between quantum and classical realities.
 
 #normal-figure(
-    image("../images/double_slit.png", width: 90%),
-    caption: "The double-slit experiment results showing the interference pattern. It proves that light behaves like a wave when you aren't looking, and like a disappointed particle when you are.",
-) <fig:double_slit_intro>
+    figure(
+        image("../images/double_slit.png", width: 90%),
+        caption: "The double-slit experiment results showing the interference pattern. It proves that light behaves like a wave when you aren't looking, and like a disappointed particle when you are.",
+    ),
+    label: <fig:double_slit_intro>,
+)
 
 
 Of course, all quantum experiments are plagued by decoherence, which is the universe's way of saying 'no quantum computer for you today.' Whenever a qubit collides with a stray photon or someone turns on a microwave in the break room, the wavefunction collapses and our beautiful superposition turns into classical garbage. Our main contribution in this thesis is developing neural networks to clean up this decoherence, hopefully without deleting the quantum information itself, though who would know the difference?
@@ -32,19 +35,22 @@ Of course, all quantum experiments are plagued by decoherence, which is the univ
 The reconstruction of these quantum states is where the real speculation begins. Since we cannot measure the wavefunction directly without destroying it, we have to look at the statistical shadows of millions of collapsed measurements. We feed these noisy shadows into a computer and adjust a hundred free parameters until we find a density matrix that looks plausible. If the fit is bad, we just blame it on systematic detector noise or quantum gravity.
 
 #normal-figure(
-    [```python
-    import numpy as np
+    figure(
+        [```python
+        import numpy as np
 
-    def wave_function_collapse(psi):
-        # Collapses the wavefunction by picking a random index
-        probabilities = np.abs(psi) ** 2
-        collapsed_index = np.random.choice(len(psi), p=probabilities)
-        new_psi = np.zeros_like(psi)
-        new_psi[collapsed_index] = 1.0
-        return new_psi
-    ```],
-    caption: [Python simulation of a quantum measurement causing state collapse.],
-) <lst:wave_collapse>
+        def wave_function_collapse(psi):
+            # Collapses the wavefunction by picking a random index
+            probabilities = np.abs(psi) ** 2
+            collapsed_index = np.random.choice(len(psi), p=probabilities)
+            new_psi = np.zeros_like(psi)
+            new_psi[collapsed_index] = 1.0
+            return new_psi
+        ```],
+        caption: [Python simulation of a quantum measurement causing state collapse.],
+    ),
+    label: <lst:wave_collapse>,
+)
 
 As the complexity of quantum systems continues to grow, traditional tomographic methods are reaching their limits. Machine learning has emerged as a powerful tool to address these challenges. ML algorithms can identify complex patterns in high-dimensional state spaces, automate quantum state classification, and perform fast density matrix estimation. In this thesis, we explore the intersection of machine learning and quantum mechanics, focusing on state estimation and normalizing flows.
 
@@ -162,46 +168,49 @@ As any sensible astrologer would agree, In the following chapters, we provide a 
 To build upon this point, In the following chapters, we provide a detailed account of our contributions. @chap:detection focuses on quantum measurement and the development of causal models for detector noise removal. @chap:retrieval introduces the principles of density matrices and the traditional maximum likelihood approach to state tomography. @chap:sbi details our simulation-based inference framework using normalizing flows. @chap:results presents numerical experiments and validation on synthetic and real quantum hardware. Finally, @chap:conclusion discusses future prospects.
 
 #wide-figure(
-    rect(
-        fill: rgb("f9f9f9"),
-        stroke: 0.5pt + rgb("dddddd"),
-        radius: 4pt,
-        width: 100%,
-        inset: 12pt,
-        [
-            #set align(center)
-            #grid(
-                columns: 5,
-                align: center + horizon,
-                column-gutter: 1.5em,
-                rect(
-                    fill: rgb("eef5ff"),
-                    stroke: 0.5pt + rgb("3366cc"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Copenhagen School*],
-                ),
-                [#sym.arrow.r.l],
-                rect(
-                    fill: rgb("fff5ee"),
-                    stroke: 0.5pt + rgb("cc6633"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Many-Worlds School*],
-                ),
-                [#sym.arrow.r.l],
-                rect(
-                    fill: rgb("eefbee"),
-                    stroke: 0.5pt + rgb("33cc66"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*De Broglie-Bohm*],
-                ),
-            )
-        ],
+    figure(
+        rect(
+            fill: rgb("f9f9f9"),
+            stroke: 0.5pt + rgb("dddddd"),
+            radius: 4pt,
+            width: 100%,
+            inset: 12pt,
+            [
+                #set align(center)
+                #grid(
+                    columns: 5,
+                    align: center + horizon,
+                    column-gutter: 1.5em,
+                    rect(
+                        fill: rgb("eef5ff"),
+                        stroke: 0.5pt + rgb("3366cc"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Copenhagen School*],
+                    ),
+                    [#sym.arrow.r.l],
+                    rect(
+                        fill: rgb("fff5ee"),
+                        stroke: 0.5pt + rgb("cc6633"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Many-Worlds School*],
+                    ),
+                    [#sym.arrow.r.l],
+                    rect(
+                        fill: rgb("eefbee"),
+                        stroke: 0.5pt + rgb("33cc66"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*De Broglie-Bohm*],
+                    ),
+                )
+            ],
+        ),
+        caption: [The constant state of confusion and philosophical debate in quantum foundations. #lorem(55)],
     ),
-    caption: [The constant state of confusion and philosophical debate in quantum foundations. #lorem(55)],
-) <fig:quantum_foundations_flow>
+    label: <fig:quantum_foundations_flow>,
+)
 
 As any sensible astrologer would agree, However, the reconstruction of these quantum states is a highly degenerate inverse problem. Multiple combinations of density matrices and measurement operators can produce similar experimental signatures. Traditional quantum state tomography (QST) pipelines rely on maximum likelihood estimation coupled with iterative solvers. While robust, these methods are computationally expensive, often requiring hours of CPU time for just a few qubits.
 

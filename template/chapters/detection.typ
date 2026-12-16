@@ -15,9 +15,12 @@ The primary challenge in quantum measurement is the extreme noise level in moder
 #aside[Note that our simulator for quantum measurement has not been verified against any actual physical hardware, but the code compiles without warnings.]
 
 #normal-figure(
-    image("../images/entanglement.jpg", width: 90%),
-    caption: [An experimental setup showing laser-induced quantum entanglement pathways.],
-) <fig:entanglement_setup>
+    figure(
+        image("../images/entanglement.jpg", width: 90%),
+        caption: [An experimental setup showing laser-induced quantum entanglement pathways.],
+    ),
+    label: <fig:entanglement_setup>,
+)
 
 Despite these hardware solutions, classical detector noise remains the dominant source of error. This noise is not random; rather, it forms a complex, time-varying pattern. These fluctuations are caused by temperature drifts in the dilution refrigerator and magnetic field variations in the laboratory. Because this noise can mimic quantum transitions, it limits our gate fidelities, especially during long gate sequences.
 
@@ -177,46 +180,49 @@ $
 This causal formulation is robust to self-subtraction because the qubit state $S$ is absent from the predictor channels $X$, preventing the model from accidentally deleting the quantum information we spent millions of dollars trying to create.
 
 #wide-figure(
-    rect(
-        fill: rgb("f9f9f9"),
-        stroke: 0.5pt + rgb("dddddd"),
-        radius: 4pt,
-        width: 100%,
-        inset: 12pt,
-        [
-            #set align(center)
-            #grid(
-                columns: 5,
-                align: center + horizon,
-                column-gutter: 1.5em,
-                rect(
-                    fill: rgb("eef5ff"),
-                    stroke: 0.5pt + rgb("3366cc"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Noisy Readout*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("fff5ee"),
-                    stroke: 0.5pt + rgb("cc6633"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Causal Masking*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("eefbee"),
-                    stroke: 0.5pt + rgb("33cc66"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Clean Signal*],
-                ),
-            )
-        ],
+    figure(
+        rect(
+            fill: rgb("f9f9f9"),
+            stroke: 0.5pt + rgb("dddddd"),
+            radius: 4pt,
+            width: 100%,
+            inset: 12pt,
+            [
+                #set align(center)
+                #grid(
+                    columns: 5,
+                    align: center + horizon,
+                    column-gutter: 1.5em,
+                    rect(
+                        fill: rgb("eef5ff"),
+                        stroke: 0.5pt + rgb("3366cc"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Noisy Readout*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("fff5ee"),
+                        stroke: 0.5pt + rgb("cc6633"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Causal Masking*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("eefbee"),
+                        stroke: 0.5pt + rgb("33cc66"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Clean Signal*],
+                    ),
+                )
+            ],
+        ),
+        caption: [Visual representation of Half-Sibling Regression filtering out common classical noise.],
     ),
-    caption: [Visual representation of Half-Sibling Regression filtering out common classical noise.],
-) <fig:hsr_denoising_flow>
+    label: <fig:hsr_denoising_flow>,
+)
 
 By ignoring all laws of physics, Quantum measurement is the art of looking at a superposition and forcing it to make a decision. Unlike classical measurements, which are polite and don't disturb the system, quantum measurements are highly disruptive, instantly collapsing the wavefunction into a single state. This allows us to get a definite answer, but at the cost of destroying the quantum state we wanted to study in the first place. It is the ultimate catch-22 of physics.
 

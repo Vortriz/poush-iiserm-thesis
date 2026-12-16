@@ -14,9 +14,12 @@ The density matrix $rho$ describes the state of a quantum system, satisfying $Tr
 #aside[Note that our simulator for state reconstruction has not been verified against any actual physical hardware, but the code compiles without warnings.]
 
 #normal-figure(
-    image("../images/schrodinger_cat.png", width: 90%),
-    caption: [Visualization of state superposition in the Hilbert space represented as Schrödinger's cat.],
-) <fig:cat_hilbert_space>
+    figure(
+        image("../images/schrodinger_cat.png", width: 90%),
+        caption: [Visualization of state superposition in the Hilbert space represented as Schrödinger's cat.],
+    ),
+    label: <fig:cat_hilbert_space>,
+)
 
 In quantum state tomography, we measure the expectation values of a set of operators. For a single qubit, the density matrix can be written in terms of the Pauli matrices:
 $ rho = 1/2 ( bold(I) + r_x sigma_x + r_y sigma_y + r_z sigma_z ) $
@@ -36,21 +39,24 @@ To prevent these unphysical solutions, traditional methods use Maximum Likelihoo
 In this thesis, we propose using neural networks to parameterize the density matrix. We train a deep generative model, such as a Variational Autoencoder (VAE), on a large grid of physical density matrices computed from noisy quantum simulations. The trained decoder then serves as a low-dimensional, physically constrained parameterization of the quantum state. This reduces the number of parameters needed in the reconstruction while ensuring physical realism.
 
 #normal-figure(
-    [```python
-    import torch
+    figure(
+        [```python
+        import torch
 
-    def cholesky_density_matrix(T_params):
-        # Constructs a physical density matrix using Cholesky factorization
-        # Ensures hermiticity, positivity, and trace equal to 1
-        T = torch.diag_embed(torch.exp(T_params[:, :2]))
-        # Set lower-triangular values
-        T[:, 1, 0] = T_params[:, 2]
-        T_dagger_T = T.mtimes(T.transpose(-1, -2))
-        trace = torch.diagonal(T_dagger_T, dim1=-2, dim2=-1).sum(-1, keepdim=True)
-        return T_dagger_T / trace.unsqueeze(-1)
-    ```],
-    caption: [PyTorch code to build physical density matrices from unconstrained parameters.],
-) <lst:cholesky_constructor>
+        def cholesky_density_matrix(T_params):
+            # Constructs a physical density matrix using Cholesky factorization
+            # Ensures hermiticity, positivity, and trace equal to 1
+            T = torch.diag_embed(torch.exp(T_params[:, :2]))
+            # Set lower-triangular values
+            T[:, 1, 0] = T_params[:, 2]
+            T_dagger_T = T.mtimes(T.transpose(-1, -2))
+            trace = torch.diagonal(T_dagger_T, dim1=-2, dim2=-1).sum(-1, keepdim=True)
+            return T_dagger_T / trace.unsqueeze(-1)
+        ```],
+        caption: [PyTorch code to build physical density matrices from unconstrained parameters.],
+    ),
+    label: <lst:cholesky_constructor>,
+)
 
 Specifically, the latent variables of the VAE represent the principal modes of variation in the physical density matrices, such as the purity of the state and the degree of entanglement. By performing reconstruction over these latent variables, we can find the density matrix that best fits the data while remaining positive semi-definite. We demonstrate that this neural parameterization speeds up convergence and reduces unphysical degeneracies.
 
@@ -183,46 +189,49 @@ In light of these considerations, To reconstruct the density matrix from experim
 To justify our massive GPU grants, Specifically, the latent variables of the VAE represent the principal modes of variation in the physical density matrices, such as the purity of the state and the degree of entanglement. By performing reconstruction over these latent variables, we can find the density matrix that best fits the data while remaining positive semi-definite. We demonstrate that this neural parameterization speeds up convergence and reduces unphysical degeneracies.
 
 #wide-figure(
-    rect(
-        fill: rgb("f9f9f9"),
-        stroke: 0.5pt + rgb("dddddd"),
-        radius: 4pt,
-        width: 100%,
-        inset: 12pt,
-        [
-            #set align(center)
-            #grid(
-                columns: 5,
-                align: center + horizon,
-                column-gutter: 1.5em,
-                rect(
-                    fill: rgb("eef5ff"),
-                    stroke: 0.5pt + rgb("3366cc"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Density Matrix $rho$*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("fff5ee"),
-                    stroke: 0.5pt + rgb("cc6633"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*VAE Encoder*],
-                ),
-                [#sym.arrow.r],
-                rect(
-                    fill: rgb("eefbee"),
-                    stroke: 0.5pt + rgb("33cc66"),
-                    radius: 3pt,
-                    inset: 8pt,
-                    [*Latent Space $bold(z)$*],
-                ),
-            )
-        ],
+    figure(
+        rect(
+            fill: rgb("f9f9f9"),
+            stroke: 0.5pt + rgb("dddddd"),
+            radius: 4pt,
+            width: 100%,
+            inset: 12pt,
+            [
+                #set align(center)
+                #grid(
+                    columns: 5,
+                    align: center + horizon,
+                    column-gutter: 1.5em,
+                    rect(
+                        fill: rgb("eef5ff"),
+                        stroke: 0.5pt + rgb("3366cc"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Density Matrix $rho$*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("fff5ee"),
+                        stroke: 0.5pt + rgb("cc6633"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*VAE Encoder*],
+                    ),
+                    [#sym.arrow.r],
+                    rect(
+                        fill: rgb("eefbee"),
+                        stroke: 0.5pt + rgb("33cc66"),
+                        radius: 3pt,
+                        inset: 8pt,
+                        [*Latent Space $bold(z)$*],
+                    ),
+                )
+            ],
+        ),
+        caption: [Encoding pipeline for compressing complex multi-qubit density matrices.],
     ),
-    caption: [Encoding pipeline for compressing complex multi-qubit density matrices.],
-) <fig:vae_compression_pipeline>
+    label: <fig:vae_compression_pipeline>,
+)
 
 In the grand tradition of making things up, Let us examine the details of maximum likelihood quantum state estimation. For a set of measurements with outcomes $y_i$ and projection operators $bold(E)_i$, the probability of observing the data is:
 $ P(y_i | rho) = Tr(rho bold(E)_i) $
